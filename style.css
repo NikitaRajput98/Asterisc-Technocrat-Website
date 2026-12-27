@@ -1685,3 +1685,611 @@ nav {
     padding: 1.4rem 1.75rem;
   }
 }
+
+/* ===== FINAL ANIMATIONS: paste at the VERY END of style.css ===== */
+
+:root {
+  --flow: linear-gradient(90deg, #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #ec3fa0, #a43cf0, #2f6bff);
+  --flow-light: linear-gradient(90deg, #7fb0ff, #d59cff, #ff8ccc, #ffbd6b, #ff8ccc, #d59cff, #7fb0ff);
+}
+
+@keyframes asx-flow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+
+/* 1. Multicolour text: only a few places */
+.grad-text, .about-story-body .section-heading-main {
+  background: var(--flow);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 6s linear infinite;
+}
+.hero-heading-text .hw:last-of-type, .cta-banner h2 {
+  background: var(--flow-light);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: asx-flow 6s linear infinite;
+}
+
+/* 2. Menu underline grows on hover */
+.nav-link:not(.nav-active)::after {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; bottom: -1px;
+  height: 2px;
+  background: var(--flow);
+  transform: scaleX(0);
+  transition: transform .3s ease;
+}
+.nav-link:not(.nav-active):hover::after { transform: scaleX(1); }
+
+/* 3 and 4. Scroll effects (skipped by browsers that don't support them) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Progress bar under the navbar */
+    body::before {
+      content: "";
+      position: fixed;
+      top: var(--nav-h); left: 0;
+      width: 100%; height: 3px;
+      z-index: 1001;
+      background: var(--flow);
+      transform-origin: left;
+      animation: asx-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Blocks rise into view while scrolling */
+    .about-story-media,
+    .about-story-body,
+    .case-study-card,
+    .cert-row,
+    .why-grid,
+    .process-grid,
+    .alumni-logo-grid,
+    .mentor-grid,
+    .contact-card {
+      animation: asx-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes asx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes asx-reveal { from { opacity: 0; translate: 0 50px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .grad-text, .about-story-body .section-heading-main,
+  .hero-heading-text .hw:last-of-type, .cta-banner h2 { animation: none !important; }
+}
+
+/* ===== MORE COLOUR AND MOTION ===== */
+/* Rainbow border and glow on card hover */
+.why-card:hover, .process-card:hover, .au-card:hover, .domain-card:hover,
+.jr-card:hover, .cert-badge:hover, .mentor-card:hover, .testimonial-card-v2:hover {
+  border: 2px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--flow) border-box;
+  background-size: 100% 100%, 200% auto;
+  box-shadow: 0 18px 40px rgba(164, 60, 240, .22);
+  animation: asx-flow 3s linear infinite;
+}
+
+/* Glowing logo, floating badge, pulsing mic */
+.brand-mark { animation: asx-glow 3s ease-in-out infinite; }
+.about-story-badge { animation: asx-float 4s ease-in-out infinite; }
+.hero-mic-btn:not(.listening) { animation: asx-glow 2s ease-in-out infinite; }
+.cert-badge-icon, .perk-icon { transition: rotate .5s ease, scale .3s ease; }
+.cert-badge:hover .cert-badge-icon,
+.perk-row:hover .perk-icon { rotate: 360deg; scale: 1.15; }
+
+@keyframes asx-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes asx-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236, 63, 160, .55); }
+  50% { box-shadow: 0 0 0 9px rgba(47, 107, 255, 0); }
+}
+
+/* ===== SPINNING SPARKLE BORDERS, PHOTOS, CARDS ===== */
+@property --asx-a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes asx-spin { to { --asx-a: 360deg; } }
+
+.btn-auth, .cta-banner-btn, .cc-submit, .modal-submit {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent !important;
+  background: linear-gradient(#4a1655, #4a1655) padding-box,
+    conic-gradient(from var(--asx-a), #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #ffe16b, #35d5ff, #2f6bff) border-box !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 16px rgba(236, 63, 160, .45);
+  animation: asx-spin 2.5s linear infinite !important;
+}
+.btn-auth::before, .cta-banner-btn::before {
+  content: "✦";
+  position: absolute;
+  top: 1px; right: 9px;
+  font-size: 13px;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 12px #ff8ccc;
+  pointer-events: none;
+  animation: asx-twinkle 1.4s ease-in-out infinite;
+}
+@keyframes asx-twinkle { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.3; rotate: 90deg; } }
+
+/* Cards: multicolour border that keeps moving */
+.why-card, .process-grid .process-card, .au-card, .domain-card, .jr-card,
+.cert-badge, .mentor-card, .testimonial-card-v2 {
+  border: 2px solid transparent !important;
+  border-radius: 16px;
+  background: linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--asx-a), #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #2f6bff) border-box !important;
+  animation: asx-spin 5s linear infinite !important;
+}
+
+/* Photos: slow zoom, then colour glow on hover */
+.about-story-media img, .case-study-media img, .domain-image img,
+.lta-card img, .asc-card img, .hiring-banner-right img {
+  animation: asx-zoom 8s ease-in-out infinite alternate;
+  transition: filter .5s ease;
+}
+.about-story-media, .case-study-media, .domain-image, .lta-card, .asc-card, .hiring-banner-right { overflow: hidden; }
+.about-story-media img:hover, .case-study-media img:hover, .domain-image img:hover,
+.lta-card img:hover, .asc-card img:hover { filter: saturate(1.5) brightness(1.08); }
+.lta-card, .asc-card, .alumni-logo-cell { transition: translate .35s ease, box-shadow .35s ease; }
+.lta-card:hover, .asc-card:hover, .alumni-logo-cell:hover {
+  translate: 0 -10px;
+  box-shadow: 0 18px 40px rgba(236, 63, 160, .4);
+}
+@keyframes asx-zoom { from { scale: 1; } to { scale: 1.1; } }
+
+/* ===== NEW FOOTER DESIGN ===== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0b0820, #2a0b45, #0c1f4a, #3a0a3f, #0b0820);
+  background-size: 300% 300%;
+  animation: asx-foot-bg 14s ease infinite;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--flow);
+  background-size: 200% auto;
+  animation: asx-flow 3s linear infinite;
+}
+.footer-col {
+  padding: 1.4rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.footer-col:hover {
+  translate: 0 -8px;
+  border-color: #ec3fa0;
+  box-shadow: 0 0 28px rgba(164,60,240,.45);
+}
+.footer-brand-name {
+  display: inline-block;
+  background: var(--flow-light);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 4s linear infinite;
+}
+.footer-links a { transition: translate .25s ease, color .25s ease; }
+.footer-links a::before { content: "✦ "; color: #ff8ccc; opacity: .5; }
+.footer-links a:hover { translate: 8px 0; color: #ffbd6b; }
+.footer-links a:hover::before { opacity: 1; }
+.footer-brand-mark { width: 44px; height: 44px; animation: asx-glow 2.5s ease-in-out infinite; }
+.footer-social a {
+  width: 38px; height: 38px;
+  border: 2px solid transparent;
+  background: linear-gradient(#1c0c36, #1c0c36) padding-box,
+    conic-gradient(#2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #2f6bff) border-box;
+  transition: rotate .5s ease, scale .3s ease;
+}
+.footer-social a:hover { rotate: 360deg; scale: 1.2; }
+.footer-cert-mini { animation: asx-glow 2.5s ease-in-out infinite; }
+@keyframes asx-foot-bg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ===== HERO: white text, last word multicolour ===== */
+.hero-heading-text .hw:not(:last-of-type) { color: #fff; -webkit-text-fill-color: #fff; }
+
+/* ===== COMPANY NAME AND ISO LINE ===== */
+.brand-name, .brand-tagline {
+  background: var(--flow);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 5s linear infinite;
+}
+
+/* ===== CONTACT PAGE ===== */
+#page-contact.active .contact-card-left { animation: asx-in-left .8s ease both, asx-foot-bg 8s ease .8s infinite; }
+#page-contact.active .contact-card-right { animation: asx-in-right .8s ease both; }
+#page-contact .contact-card-left {
+  background: linear-gradient(130deg, #3d0d47, #6e217d, #1d2f7a, #7a1f62, #3d0d47);
+  background-size: 300% 300%;
+}
+#page-contact .cc-decor-1 { animation: asx-float 5s ease-in-out infinite; }
+#page-contact .cc-decor-2 { animation: asx-float 7s ease-in-out infinite reverse; }
+#page-contact .cc-detail-icon { animation: asx-glow 2.5s ease-in-out infinite; }
+#page-contact .cc-detail-row, #page-contact .form-group { transition: translate .3s ease; }
+#page-contact .cc-detail-row:hover { translate: 8px 0; }
+#page-contact .form-group:focus-within { translate: 0 -3px; }
+#page-contact .form-group :is(input, select, textarea):focus {
+  border-color: #a43cf0;
+  box-shadow: 0 0 0 3px rgba(164,60,240,.2), 0 0 16px rgba(236,63,160,.35);
+}
+@keyframes asx-in-left { from { opacity: 0; translate: -60px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes asx-in-right { from { opacity: 0; translate: 60px 0; } to { opacity: 1; translate: 0 0; } }
+
+/* ===== ISO 9001:2015 Certified in multicolour ===== */
+.brand-tagline,
+.footer-cert-mini,
+.cert-badge-text strong {
+  background: linear-gradient(90deg, #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #ec3fa0, #a43cf0, #2f6bff) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: iso-colour 4s linear infinite !important;
+}
+
+/* lighter colours in the dark footer */
+.footer-cert-mini {
+  background-image: linear-gradient(90deg, #7fb0ff, #d59cff, #ff8ccc, #ffbd6b, #ff8ccc, #d59cff, #7fb0ff) !important;
+}
+
+@keyframes iso-colour {
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
+}
+
+/* ===== Remove the star on buttons ===== */
+.btn-auth::before,
+.cta-banner-btn::before {
+  content: none !important;
+}
+
+/* ===== ISO line: changing colours ===== */
+html body .brand-tagline,
+html body .footer-cert-mini,
+html body .cert-badge-text strong,
+html body .cert-badge-text span {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #a43cf0;
+  animation: iso-text 4s linear infinite !important;
+}
+
+@keyframes iso-text {
+  0%, 100% { color: #2f6bff; }
+  25%      { color: #a43cf0; }
+  50%      { color: #ec3fa0; }
+  75%      { color: #ff7a00; }
+}
+
+/* ===== FINAL ANIMATIONS: paste at the VERY END of style.css ===== */
+
+:root {
+  --flow: linear-gradient(90deg, #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #ec3fa0, #a43cf0, #2f6bff);
+  --flow-light: linear-gradient(90deg, #7fb0ff, #d59cff, #ff8ccc, #ffbd6b, #ff8ccc, #d59cff, #7fb0ff);
+}
+
+@keyframes asx-flow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+
+/* 1. Multicolour text: only a few places */
+.grad-text, .about-story-body .section-heading-main {
+  background: var(--flow);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 6s linear infinite;
+}
+.hero-heading-text .hw:last-of-type, .cta-banner h2 {
+  background: var(--flow-light);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: asx-flow 6s linear infinite;
+}
+
+/* 2. Menu underline grows on hover */
+.nav-link:not(.nav-active)::after {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; bottom: -1px;
+  height: 2px;
+  background: var(--flow);
+  transform: scaleX(0);
+  transition: transform .3s ease;
+}
+.nav-link:not(.nav-active):hover::after { transform: scaleX(1); }
+
+/* 3 and 4. Scroll effects (skipped by browsers that don't support them) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Progress bar under the navbar */
+    body::before {
+      content: "";
+      position: fixed;
+      top: var(--nav-h); left: 0;
+      width: 100%; height: 3px;
+      z-index: 1001;
+      background: var(--flow);
+      transform-origin: left;
+      animation: asx-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Blocks rise into view while scrolling */
+    .about-story-media,
+    .about-story-body,
+    .case-study-card,
+    .cert-row,
+    .why-grid,
+    .process-grid,
+    .alumni-logo-grid,
+    .mentor-grid,
+    .contact-card {
+      animation: asx-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes asx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes asx-reveal { from { opacity: 0; translate: 0 50px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .grad-text, .about-story-body .section-heading-main,
+  .hero-heading-text .hw:last-of-type, .cta-banner h2 { animation: none !important; }
+}
+
+/* ===== MORE COLOUR AND MOTION ===== */
+/* Rainbow border and glow on card hover */
+.why-card:hover, .process-card:hover, .au-card:hover, .domain-card:hover,
+.jr-card:hover, .cert-badge:hover, .mentor-card:hover, .testimonial-card-v2:hover {
+  border: 2px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--flow) border-box;
+  background-size: 100% 100%, 200% auto;
+  box-shadow: 0 18px 40px rgba(164, 60, 240, .22);
+  animation: asx-flow 3s linear infinite;
+}
+
+/* Glowing logo, floating badge, pulsing mic */
+.brand-mark { animation: asx-glow 3s ease-in-out infinite; }
+.about-story-badge { animation: asx-float 4s ease-in-out infinite; }
+.hero-mic-btn:not(.listening) { animation: asx-glow 2s ease-in-out infinite; }
+.cert-badge-icon, .perk-icon { transition: rotate .5s ease, scale .3s ease; }
+.cert-badge:hover .cert-badge-icon,
+.perk-row:hover .perk-icon { rotate: 360deg; scale: 1.15; }
+
+@keyframes asx-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes asx-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236, 63, 160, .55); }
+  50% { box-shadow: 0 0 0 9px rgba(47, 107, 255, 0); }
+}
+
+/* ===== SPINNING SPARKLE BORDERS, PHOTOS, CARDS ===== */
+@property --asx-a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes asx-spin { to { --asx-a: 360deg; } }
+
+.btn-auth, .cta-banner-btn, .cc-submit, .modal-submit {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent !important;
+  background: linear-gradient(#4a1655, #4a1655) padding-box,
+    conic-gradient(from var(--asx-a), #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #ffe16b, #35d5ff, #2f6bff) border-box !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 16px rgba(236, 63, 160, .45);
+  animation: asx-spin 2.5s linear infinite !important;
+}
+.btn-auth::before, .cta-banner-btn::before {
+  content: "✦";
+  position: absolute;
+  top: 1px; right: 9px;
+  font-size: 13px;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 12px #ff8ccc;
+  pointer-events: none;
+  animation: asx-twinkle 1.4s ease-in-out infinite;
+}
+@keyframes asx-twinkle { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.3; rotate: 90deg; } }
+
+/* Cards: multicolour border that keeps moving */
+.why-card, .process-grid .process-card, .au-card, .domain-card, .jr-card,
+.cert-badge, .mentor-card, .testimonial-card-v2 {
+  border: 2px solid transparent !important;
+  border-radius: 16px;
+  background: linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--asx-a), #2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #2f6bff) border-box !important;
+  animation: asx-spin 5s linear infinite !important;
+}
+
+/* Photos: slow zoom, then colour glow on hover */
+.about-story-media img, .case-study-media img, .domain-image img,
+.lta-card img, .asc-card img, .hiring-banner-right img {
+  animation: asx-zoom 8s ease-in-out infinite alternate;
+  transition: filter .5s ease;
+}
+.about-story-media, .case-study-media, .domain-image, .lta-card, .asc-card, .hiring-banner-right { overflow: hidden; }
+.about-story-media img:hover, .case-study-media img:hover, .domain-image img:hover,
+.lta-card img:hover, .asc-card img:hover { filter: saturate(1.5) brightness(1.08); }
+.lta-card, .asc-card, .alumni-logo-cell { transition: translate .35s ease, box-shadow .35s ease; }
+.lta-card:hover, .asc-card:hover, .alumni-logo-cell:hover {
+  translate: 0 -10px;
+  box-shadow: 0 18px 40px rgba(236, 63, 160, .4);
+}
+@keyframes asx-zoom { from { scale: 1; } to { scale: 1.1; } }
+
+/* ===== NEW FOOTER DESIGN ===== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0b0820, #2a0b45, #0c1f4a, #3a0a3f, #0b0820);
+  background-size: 300% 300%;
+  animation: asx-foot-bg 14s ease infinite;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--flow);
+  background-size: 200% auto;
+  animation: asx-flow 3s linear infinite;
+}
+.footer-col {
+  padding: 1.4rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.footer-col:hover {
+  translate: 0 -8px;
+  border-color: #ec3fa0;
+  box-shadow: 0 0 28px rgba(164,60,240,.45);
+}
+.footer-brand-name {
+  display: inline-block;
+  background: var(--flow-light);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 4s linear infinite;
+}
+.footer-links a { transition: translate .25s ease, color .25s ease; }
+.footer-links a::before { content: "✦ "; color: #ff8ccc; opacity: .5; }
+.footer-links a:hover { translate: 8px 0; color: #ffbd6b; }
+.footer-links a:hover::before { opacity: 1; }
+.footer-brand-mark { width: 44px; height: 44px; animation: asx-glow 2.5s ease-in-out infinite; }
+.footer-social a {
+  width: 38px; height: 38px;
+  border: 2px solid transparent;
+  background: linear-gradient(#1c0c36, #1c0c36) padding-box,
+    conic-gradient(#2f6bff, #a43cf0, #ec3fa0, #ff8a1f, #2f6bff) border-box;
+  transition: rotate .5s ease, scale .3s ease;
+}
+.footer-social a:hover { rotate: 360deg; scale: 1.2; }
+.footer-cert-mini { animation: asx-glow 2.5s ease-in-out infinite; }
+@keyframes asx-foot-bg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ===== HERO: white text, last word multicolour ===== */
+.hero-heading-text .hw:not(:last-of-type) { color: #fff; -webkit-text-fill-color: #fff; }
+
+/* ===== COMPANY NAME AND ISO LINE ===== */
+.brand-name, .brand-tagline {
+  background: var(--flow);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: asx-flow 5s linear infinite;
+}
+
+/* ===== CONTACT PAGE ===== */
+#page-contact.active .contact-card-left { animation: asx-in-left .8s ease both, asx-foot-bg 8s ease .8s infinite; }
+#page-contact.active .contact-card-right { animation: asx-in-right .8s ease both; }
+#page-contact .contact-card-left {
+  background: linear-gradient(130deg, #3d0d47, #6e217d, #1d2f7a, #7a1f62, #3d0d47);
+  background-size: 300% 300%;
+}
+#page-contact .cc-decor-1 { animation: asx-float 5s ease-in-out infinite; }
+#page-contact .cc-decor-2 { animation: asx-float 7s ease-in-out infinite reverse; }
+#page-contact .cc-detail-icon { animation: asx-glow 2.5s ease-in-out infinite; }
+#page-contact .cc-detail-row, #page-contact .form-group { transition: translate .3s ease; }
+#page-contact .cc-detail-row:hover { translate: 8px 0; }
+#page-contact .form-group:focus-within { translate: 0 -3px; }
+#page-contact .form-group :is(input, select, textarea):focus {
+  border-color: #a43cf0;
+  box-shadow: 0 0 0 3px rgba(164,60,240,.2), 0 0 16px rgba(236,63,160,.35);
+}
+@keyframes asx-in-left { from { opacity: 0; translate: -60px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes asx-in-right { from { opacity: 0; translate: 60px 0; } to { opacity: 1; translate: 0 0; } }
+
+
+/* ===== Certification boxes: simple and professional ===== */
+html body .cert-row .cert-badge {
+  border: 1px solid transparent !important;
+  border-top-width: 4px !important;
+  border-radius: 12px;
+  animation: none !important;
+  box-shadow: 0 6px 18px rgba(20,10,40,.06) !important;
+  transition: translate .25s ease, box-shadow .25s ease;
+}
+html body .cert-row .cert-badge:nth-child(1) { background: #eef4ff !important; border-color: #3b6fe0 !important; }
+html body .cert-row .cert-badge:nth-child(2) { background: #fff6e8 !important; border-color: #d98a14 !important; }
+html body .cert-row .cert-badge:nth-child(3) { background: #ecf9f4 !important; border-color: #178f6a !important; }
+html body .cert-row .cert-badge:nth-child(4) { background: #f6effa !important; border-color: #7b2c99 !important; }
+
+html body .cert-row .cert-badge:hover {
+  translate: 0 -5px;
+  box-shadow: 0 12px 26px rgba(20,10,40,.12) !important;
+}
+
+html body .cert-row .cert-badge-text strong {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  animation: none !important;
+}
+html body .cert-row .cert-badge-text span {
+  color: #4a4a4a !important;
+  -webkit-text-fill-color: #4a4a4a !important;
+  animation: none !important;
+}
+
+/* ===== More ideas: transparent boxes, coloured border ===== */
+html body .think-bento-card { --c: #d85a30; background: transparent; border: 2px solid var(--c); transition: background .3s ease, transform .3s ease, box-shadow .3s ease; }
+html body .think-color-marketing   { --c: #178f6a; }
+html body .think-color-mobile      { --c: #a86a0e; }
+html body .think-color-ecommerce   { --c: #c23d6d; }
+html body .think-color-engineering { --c: #534ab7; }
+html body .think-bento-cta         { --c: #111; }
+
+html body .think-bento-card h4,
+html body .think-bento-cta span { color: #111; transition: color .3s ease; }
+html body .think-bento-tag { background: transparent; border: 1px solid var(--c); color: var(--c); transition: color .3s ease, border-color .3s ease; }
+html body .think-bento-card::before,
+html body .think-bento-card::after { background: var(--c); opacity: .08; }
+
+/* hover: fills with its own colour */
+html body .think-bento-card:hover { background: var(--c); transform: translateY(-6px); box-shadow: 0 14px 30px rgba(20,10,40,.18); }
+html body .think-bento-card:hover :is(h4, span, .think-bento-tag) { color: #fff; }
+html body .think-bento-card:hover .think-bento-tag { border-color: #fff; }
+
+/* ===== Menu headings: colour and growing underline ===== */
+html body .wwd-col .dropdown-label {
+  position: relative;
+  color: #6e217d;
+  transition: letter-spacing .3s ease;
+}
+html body .wwd-col .dropdown-label::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 8px;
+  width: 30px; height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2f6bff, #ec3fa0, #ff8a1f);
+  transition: width .4s ease;
+}
+html body .wwd-col:hover .dropdown-label { letter-spacing: 3px; }
+html body .wwd-col:hover .dropdown-label::after { width: 100%; }
